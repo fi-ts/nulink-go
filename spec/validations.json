@@ -1,5 +1,5 @@
 {
-  "api_version": "0.8.15",
+  "api_version": "0.9.0",
   "validations": {
     "all": {
       "all": {
@@ -30,6 +30,24 @@
           {
             "value": "sz3",
             "description": "Mo-Fr 7:00 Uhr - 21:00 Uhr, 7x24 Rufbereitschaft"
+          }
+        ],
+        "availabilities": [
+          {
+            "value": "v0",
+            "description": "keine gewährleistete Verfügbarkeit (Testsysteme)"
+          },
+          {
+            "value": "v1",
+            "description": "98,5%"
+          },
+          {
+            "value": "v2",
+            "description": "99,0%"
+          },
+          {
+            "value": "v3",
+            "description": "99,5%"
           }
         ],
         "dependencies": {
@@ -141,6 +159,16 @@
               "value": 524288,
               "unit": "MiB",
               "description": "Maximum RAM Windows application server in MiB"
+            },
+            "min_power_of_2": {
+              "value": 12,
+              "unit": "int",
+              "description": "Minimum exponent with base of 2"
+            },
+            "max_power_of_2": {
+              "value": 20,
+              "unit": "int",
+              "description": "Maximum exponent with base of 2"
             }
           }
         },
@@ -197,6 +225,16 @@
               "value": 524288,
               "unit": "MiB",
               "description": "Maximum RAM Linux application server"
+            },
+            "min_power_of_2": {
+              "value": 12,
+              "unit": "int",
+              "description": "Minimum exponent with base of 2"
+            },
+            "max_power_of_2": {
+              "value": 20,
+              "unit": "int",
+              "description": "Maximum exponent with base of 2"
             }
           }
         },
@@ -282,6 +320,16 @@
               "value": 524288,
               "unit": "MiB",
               "description": "Maximum RAM Linux container server"
+            },
+            "min_power_of_2": {
+              "value": 12,
+              "unit": "int",
+              "description": "Minimum exponent with base of 2"
+            },
+            "max_power_of_2": {
+              "value": 20,
+              "unit": "int",
+              "description": "Maximum exponent with base of 2"
             }
           }
         },
