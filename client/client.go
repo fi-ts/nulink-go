@@ -334,6 +334,7 @@ type ActorContextProject struct {
 
 // ActorContextTenant defines model for ActorContextTenant.
 type ActorContextTenant struct {
+	Config *map[string]string `json:"config,omitempty"`
 	Id     string             `json:"id"`
 	Labels *map[string]string `json:"labels,omitempty"`
 	Name   string             `json:"name"`

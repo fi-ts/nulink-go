@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "NULINK",
-    "version": "0.8.15"
+    "version": "0.9.0"
   },
   "paths": {
     "/api/v1/login/access-token": {
@@ -4196,6 +4196,14 @@
             "type": "object",
             "title": "Labels",
             "default": {}
+          },
+          "config": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Config",
+            "default": {}
           }
         },
         "type": "object",
@@ -4470,14 +4478,8 @@
       },
       "DiskLinuxInputModel": {
         "properties": {
-          "mountpoint": {
-            "type": "string",
-            "title": "Mountpoint",
-            "default": "/appdata"
-          },
           "disk_size_gb": {
             "type": "integer",
-            "minimum": 1.0,
             "title": "Disk Size Gb"
           },
           "auto_extend": {
@@ -4488,6 +4490,11 @@
           "label": {
             "type": "string",
             "title": "Label"
+          },
+          "mountpoint": {
+            "type": "string",
+            "title": "Mountpoint",
+            "default": "/appdata"
           }
         },
         "type": "object",
@@ -4499,14 +4506,8 @@
       },
       "DiskWindowsInputModel": {
         "properties": {
-          "driveletter": {
-            "type": "string",
-            "title": "Driveletter",
-            "default": "F"
-          },
           "disk_size_gb": {
             "type": "integer",
-            "minimum": 10.0,
             "title": "Disk Size Gb"
           },
           "auto_extend": {
@@ -4517,6 +4518,11 @@
           "label": {
             "type": "string",
             "title": "Label"
+          },
+          "driveletter": {
+            "type": "string",
+            "title": "Driveletter",
+            "default": "F"
           }
         },
         "type": "object",
