@@ -23,7 +23,7 @@ define nulink-fetch
 	curl -fsS "$(NULINK_SERVER_URL)/$(1)" \
 		-H 'accept: application/json' \
 		-H "Authorization: Bearer $$token" \
-		-H 'Content-Type: application/json' > $(2).tmp || { rm -f $(2).tmp; exit 1; }; \
+		-H 'Content-Type: application/json' | jq . > $(2).tmp || { rm -f $(2).tmp; exit 1; }; \
 	mv $(2).tmp $(2); \
 	echo "wrote $(2)"
 endef
