@@ -1,5 +1,5 @@
 {
-  "api_version": "0.8.14",
+  "api_version": "0.8.15",
   "validations": {
     "all": {
       "all": {
@@ -19,7 +19,10 @@
           "description": "Required GiB memory per CPU"
         },
         "serviceclasses": [
-          { "value": "sz1", "description": "Mo-Fr 7:30 Uhr - 17:30 Uhr" },
+          {
+            "value": "sz1",
+            "description": "Mo-Fr 7:30 Uhr - 17:30 Uhr"
+          },
           {
             "value": "sz2",
             "description": "Mo-Fr 7:00 Uhr - 21:00 Uhr, Sa 08:00 Uhr - 14:00 Uhr Rufbereitschaft"
@@ -33,35 +36,53 @@
           "availability_vs_serviceclass": [
             {
               "availability": "v0",
-              "serviceclasses": ["sz1"],
+              "serviceclasses": [
+                "sz1"
+              ],
               "type": "whitelist"
             },
             {
               "availability": "v1",
-              "serviceclasses": ["sz1", "sz2", "sz3"],
+              "serviceclasses": [
+                "sz1",
+                "sz2",
+                "sz3"
+              ],
               "type": "whitelist"
             },
             {
               "availability": "v2",
-              "serviceclasses": ["sz3"],
+              "serviceclasses": [
+                "sz3"
+              ],
               "type": "whitelist"
             },
             {
               "availability": "v3",
-              "serviceclasses": ["sz3"],
+              "serviceclasses": [
+                "sz3"
+              ],
               "type": "whitelist"
             }
           ],
           "availability_vs_vlan": [
             {
               "availability": "v0",
-              "vlan__stage_type__acronym1": ["P"],
+              "vlan__stage_type__acronym1": [
+                "P"
+              ],
               "type": "blacklist"
             }
           ]
         }
       },
-      "windows": { "valid_driveletters": { "regex": ["(?i)^(?![R])[F-Z]$"] } },
+      "windows": {
+        "valid_driveletters": {
+          "regex": [
+            "(?i)^(?![R])[F-Z]$"
+          ]
+        }
+      },
       "linux": {
         "valid_mountpoints": {
           "regex": [
@@ -80,9 +101,18 @@
             "value": "v0",
             "description": "keine gewährleistete Verfügbarkeit (Testsysteme)"
           },
-          { "value": "v1", "description": "98,5%" },
-          { "value": "v2", "description": "99,0%" },
-          { "value": "v3", "description": "99,5%" }
+          {
+            "value": "v1",
+            "description": "98,5%"
+          },
+          {
+            "value": "v2",
+            "description": "99,0%"
+          },
+          {
+            "value": "v3",
+            "description": "99,5%"
+          }
         ]
       },
       "windows": {
@@ -212,9 +242,18 @@
             "value": "v0",
             "description": "keine gewährleistete Verfügbarkeit (Testsysteme)"
           },
-          { "value": "v1", "description": "98,5%" },
-          { "value": "v2", "description": "99,0%" },
-          { "value": "v3", "description": "99,5%" }
+          {
+            "value": "v1",
+            "description": "98,5%"
+          },
+          {
+            "value": "v2",
+            "description": "99,0%"
+          },
+          {
+            "value": "v3",
+            "description": "99,5%"
+          }
         ]
       },
       "linux": {

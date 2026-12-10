@@ -312,6 +312,11 @@ func (e VMInstanceWindowsCreateInputModelServiceclass) Valid() bool {
 	}
 }
 
+// APIVersionResponseModel defines model for APIVersionResponseModel.
+type APIVersionResponseModel struct {
+	ApiVersion string `json:"api_version"`
+}
+
 // ActorContext defines model for ActorContext.
 type ActorContext struct {
 	ActsOnBehalf bool                `json:"actsOnBehalf"`
@@ -2624,6 +2629,11 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/v1/utils/readiness-check/ (the `UtilsReadinessCheckApiV1UtilsReadinessCheckGet` operationId).
 	UtilsReadinessCheckApiV1UtilsReadinessCheckGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UtilsVersionApiV1UtilsVersionGet Utils Version
+	//
+	// Corresponds with GET /api/v1/utils/version/ (the `UtilsVersionApiV1UtilsVersionGet` operationId).
+	UtilsVersionApiV1UtilsVersionGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // ReadRootGet Read Root
@@ -4977,6 +4987,21 @@ func (c *Client) UtilsHealthCheckApiV1UtilsHealthCheckGet(ctx context.Context, r
 // Corresponds with GET /api/v1/utils/readiness-check/ (the `UtilsReadinessCheckApiV1UtilsReadinessCheckGet` operationId).
 func (c *Client) UtilsReadinessCheckApiV1UtilsReadinessCheckGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUtilsReadinessCheckApiV1UtilsReadinessCheckGetRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UtilsVersionApiV1UtilsVersionGet Utils Version
+//
+// Corresponds with GET /api/v1/utils/version/ (the `UtilsVersionApiV1UtilsVersionGet` operationId).
+func (c *Client) UtilsVersionApiV1UtilsVersionGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUtilsVersionApiV1UtilsVersionGetRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -8454,6 +8479,33 @@ func NewUtilsReadinessCheckApiV1UtilsReadinessCheckGetRequest(server string) (*h
 	return req, nil
 }
 
+// NewUtilsVersionApiV1UtilsVersionGetRequest constructs an http.Request for the UtilsVersionApiV1UtilsVersionGet method
+func NewUtilsVersionApiV1UtilsVersionGetRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/utils/version/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 func (c *Client) applyEditors(ctx context.Context, req *http.Request, additionalEditors []RequestEditorFn) error {
 	for _, r := range c.RequestEditors {
 		if err := r(ctx, req); err != nil {
@@ -9638,6 +9690,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/v1/utils/readiness-check/ (the `UtilsReadinessCheckApiV1UtilsReadinessCheckGet` operationId).
 	UtilsReadinessCheckApiV1UtilsReadinessCheckGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*UtilsReadinessCheckApiV1UtilsReadinessCheckGetResponse, error)
+
+	// UtilsVersionApiV1UtilsVersionGetWithResponse Utils Version
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/utils/version/ (the `UtilsVersionApiV1UtilsVersionGet` operationId).
+	UtilsVersionApiV1UtilsVersionGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*UtilsVersionApiV1UtilsVersionGetResponse, error)
 }
 
 type ReadRootGetResponse struct {
@@ -13095,6 +13154,47 @@ func (r UtilsReadinessCheckApiV1UtilsReadinessCheckGetResponse) ContentType() st
 	return ""
 }
 
+type UtilsVersionApiV1UtilsVersionGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *APIVersionResponseModel
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UtilsVersionApiV1UtilsVersionGetResponse) GetJSON200() *APIVersionResponseModel {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r UtilsVersionApiV1UtilsVersionGetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UtilsVersionApiV1UtilsVersionGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UtilsVersionApiV1UtilsVersionGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UtilsVersionApiV1UtilsVersionGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ReadRootGetWithResponse Read Root
 //
 // Welcome page.
@@ -14990,6 +15090,19 @@ func (c *ClientWithResponses) UtilsReadinessCheckApiV1UtilsReadinessCheckGetWith
 		return nil, err
 	}
 	return ParseUtilsReadinessCheckApiV1UtilsReadinessCheckGetResponse(rsp)
+}
+
+// UtilsVersionApiV1UtilsVersionGetWithResponse Utils Version
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/utils/version/ (the `UtilsVersionApiV1UtilsVersionGet` operationId).
+func (c *ClientWithResponses) UtilsVersionApiV1UtilsVersionGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*UtilsVersionApiV1UtilsVersionGetResponse, error) {
+	rsp, err := c.UtilsVersionApiV1UtilsVersionGet(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUtilsVersionApiV1UtilsVersionGetResponse(rsp)
 }
 
 // ParseReadRootGetResponse parses an HTTP response from a ReadRootGetWithResponse call
@@ -17339,6 +17452,32 @@ func ParseUtilsReadinessCheckApiV1UtilsReadinessCheckGetResponse(rsp *http.Respo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest bool
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUtilsVersionApiV1UtilsVersionGetResponse parses an HTTP response from a UtilsVersionApiV1UtilsVersionGetWithResponse call
+func ParseUtilsVersionApiV1UtilsVersionGetResponse(rsp *http.Response) (*UtilsVersionApiV1UtilsVersionGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UtilsVersionApiV1UtilsVersionGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest APIVersionResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
