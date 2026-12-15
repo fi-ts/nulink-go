@@ -505,6 +505,7 @@ type NucleusDBDatacenter struct {
 
 // NucleusDBDatacenters defines model for NucleusDBDatacenters.
 type NucleusDBDatacenters struct {
+	Auto            bool                `json:"auto"`
 	DatacenterTitle string              `json:"datacenter_title"`
 	DatacenterUuid  *openapi_types.UUID `json:"datacenter_uuid,omitempty"`
 	LocationUuid    openapi_types.UUID  `json:"location_uuid"`
@@ -562,6 +563,8 @@ type NucleusDBLinuxVMs struct {
 	ContactUuid      openapi_types.UUID      `json:"contact_uuid"`
 	Contract         bool                    `json:"contract"`
 	Cpu              int                     `json:"cpu"`
+	DatacenterTitle  *string                 `json:"datacenter_title"`
+	DatacenterUuid   *openapi_types.UUID     `json:"datacenter_uuid"`
 	Disks            *[]NucleusDBLinuxDisk   `json:"disks"`
 	Encrypted        bool                    `json:"encrypted"`
 	Interfaces       *[]NucleusDBInterface   `json:"interfaces"`
@@ -687,6 +690,8 @@ type NucleusDBWindowsVMs struct {
 	ContactUuid      openapi_types.UUID      `json:"contact_uuid"`
 	Contract         bool                    `json:"contract"`
 	Cpu              int                     `json:"cpu"`
+	DatacenterTitle  *string                 `json:"datacenter_title"`
+	DatacenterUuid   *openapi_types.UUID     `json:"datacenter_uuid"`
 	Disks            *[]NucleusDBWindowsDisk `json:"disks"`
 	DomainFqdn       *string                 `json:"domain_fqdn"`
 	DomainUuid       *openapi_types.UUID     `json:"domain_uuid"`
@@ -1034,6 +1039,7 @@ type ValidationSuccessResponseModel struct {
 // ContainerInstanceGetApiV1ContainerInstanceGetParams defines parameters for ContainerInstanceGetApiV1ContainerInstanceGet.
 type ContainerInstanceGetApiV1ContainerInstanceGetParams struct {
 	Tenant       string              `form:"tenant" json:"tenant"`
+	ProjectUuid  *openapi_types.UUID `form:"project_uuid,omitempty" json:"project_uuid,omitempty"`
 	InstanceUuid *openapi_types.UUID `form:"instance_uuid,omitempty" json:"instance_uuid,omitempty"`
 }
 
@@ -1540,6 +1546,7 @@ type ClientInterface interface {
 	// ContainerInstanceGetApiV1ContainerInstanceGet Container Instance Get
 	//
 	// Liste der Container Instanzen.
+	// Optional filterbar pro project_uuid oder instance_uuid.
 	//
 	// Corresponds with GET /api/v1/container/instance (the `ContainerInstanceGetApiV1ContainerInstanceGet` operationId).
 	ContainerInstanceGetApiV1ContainerInstanceGet(ctx context.Context, params *ContainerInstanceGetApiV1ContainerInstanceGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -2657,6 +2664,7 @@ func (c *Client) ReadRootGet(ctx context.Context, reqEditors ...RequestEditorFn)
 // ContainerInstanceGetApiV1ContainerInstanceGet Container Instance Get
 //
 // Liste der Container Instanzen.
+// Optional filterbar pro project_uuid oder instance_uuid.
 //
 // Corresponds with GET /api/v1/container/instance (the `ContainerInstanceGetApiV1ContainerInstanceGet` operationId).
 func (c *Client) ContainerInstanceGetApiV1ContainerInstanceGet(ctx context.Context, params *ContainerInstanceGetApiV1ContainerInstanceGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5074,6 +5082,18 @@ func NewContainerInstanceGetApiV1ContainerInstanceGetRequest(server string, para
 			for _, qp := range strings.Split(queryFrag, "&") {
 				rawQueryFragments = append(rawQueryFragments, qp)
 			}
+		}
+
+		if params.ProjectUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_uuid", *params.ProjectUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
 		}
 
 		if params.InstanceUuid != nil {
@@ -8563,6 +8583,7 @@ type ClientWithResponsesInterface interface {
 	// ContainerInstanceGetApiV1ContainerInstanceGetWithResponse Container Instance Get
 	//
 	// Liste der Container Instanzen.
+	// Optional filterbar pro project_uuid oder instance_uuid.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -13214,6 +13235,7 @@ func (c *ClientWithResponses) ReadRootGetWithResponse(ctx context.Context, reqEd
 // ContainerInstanceGetApiV1ContainerInstanceGetWithResponse Container Instance Get
 //
 // Liste der Container Instanzen.
+// Optional filterbar pro project_uuid oder instance_uuid.
 //
 // Returns a wrapper object for the known response body format(s).
 //
