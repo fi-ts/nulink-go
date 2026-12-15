@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "NULINK",
-    "version": "0.9.0"
+    "version": "0.9.3"
   },
   "paths": {
     "/api/v1/login/access-token": {
@@ -3363,7 +3363,7 @@
           "Container instance management"
         ],
         "summary": "Container Instance Get",
-        "description": "Liste der Container Instanzen",
+        "description": "Liste der Container Instanzen.\nOptional filterbar pro project_uuid oder instance_uuid.",
         "operationId": "container_instance_get_api_v1_container_instance_get",
         "security": [
           {
@@ -3378,6 +3378,23 @@
             "schema": {
               "type": "string",
               "title": "Tenant"
+            }
+          },
+          {
+            "name": "project_uuid",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Project Uuid"
             }
           },
           {
@@ -4901,12 +4918,17 @@
             "type": "string",
             "format": "uuid",
             "title": "Location Uuid"
+          },
+          "auto": {
+            "type": "boolean",
+            "title": "Auto"
           }
         },
         "type": "object",
         "required": [
           "datacenter_title",
-          "location_uuid"
+          "location_uuid",
+          "auto"
         ],
         "title": "NucleusDBDatacenters"
       },
@@ -5281,6 +5303,29 @@
             ],
             "title": "Operations"
           },
+          "datacenter_uuid": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Datacenter Uuid"
+          },
+          "datacenter_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Datacenter Title"
+          },
           "disks": {
             "anyOf": [
               {
@@ -5349,6 +5394,8 @@
           "mailaddress",
           "snapshots",
           "operations",
+          "datacenter_uuid",
+          "datacenter_title",
           "disks",
           "ldap_uuid",
           "ldap_fqdn"
@@ -5913,6 +5960,29 @@
             ],
             "title": "Operations"
           },
+          "datacenter_uuid": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Datacenter Uuid"
+          },
+          "datacenter_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Datacenter Title"
+          },
           "disks": {
             "anyOf": [
               {
@@ -5981,6 +6051,8 @@
           "mailaddress",
           "snapshots",
           "operations",
+          "datacenter_uuid",
+          "datacenter_title",
           "disks",
           "domain_uuid",
           "domain_fqdn"
