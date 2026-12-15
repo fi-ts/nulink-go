@@ -39,5 +39,5 @@ client, url, cleanup, err := test.Start()
 defer cleanup()
 ```
 
-It serves canned data (currently the VM endpoints, e.g. `GET /api/v1/mvm/os`)
+It serves canned data (currently the VM and container endpoints, e.g. `GET /api/v1/mvm/os`, `GET /api/v1/container/instance`)
 through a real HTTP server, so the generated client exercises the full transport,

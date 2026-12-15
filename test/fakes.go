@@ -20,6 +20,7 @@ import (
 func Start() (*client.Client, string, func(), error) {
 	mux := http.NewServeMux()
 	registerVMHandlers(mux)
+	registerContainerHandlers(mux)
 
 	// Enable h2c so gRPC-over-HTTP clients work against the fake.
 	protocols := &http.Protocols{}
